@@ -4,32 +4,34 @@ import { expect } from '@playwright/test';
 
 async function registerUser(page) {
 
-     // Generate unique user data
+    // Generate unique user data
     const user = {
         name: 'QA Test User',
         email: `qa_test_${Date.now()}@example.com`,
         password: 'TestPassword123!'
     };
 
-    // 1. Open website
+    // Open website
     await page.goto('https://www.automationexercise.com/');
 
-    // 2. Navigate to Signup / Login
+    // Navigate to Signup / Login
     await page.locator('a[href="/login"]').click();
 
-    // 3. Enter name and email
+    // Enter name and email
     await page.locator('[data-qa="signup-name"]').fill(user.name);
     await page.locator('[data-qa="signup-email"]').fill(user.email);
 
-    // 4. Click Signup
+    // Click Signup
     await page.locator('[data-qa="signup-button"]').click();
 
-    // 5. Verify account information section
+    // Verify account information section
     await expect(
         page.getByText('ENTER ACCOUNT INFORMATION')
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
-    // 6. Fill account information
+    // Fill account information
     await page.locator('#id_gender1').check();
     await page.locator('#password').fill(user.password);
 
@@ -40,7 +42,7 @@ async function registerUser(page) {
     await page.locator('#newsletter').check();
     await page.locator('#optin').check();
 
-    // 7. Fill address information
+    // Fill address information
     await page.locator('#first_name').fill('QA');
     await page.locator('#last_name').fill('Tester');
     await page.locator('#company').fill('Test Company');
@@ -54,15 +56,17 @@ async function registerUser(page) {
     await page.locator('#zipcode').fill('12345');
     await page.locator('#mobile_number').fill('1234567890');
 
-    // 8. Create account
+    // Create account
     await page.locator('[data-qa="create-account"]').click();
 
-    // 9. Verify successful registration
+    // Verify successful registration
     await expect(
         page.getByText('Account Created!', { exact: true })
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
-    // 10. Continue
+    // Continue
     await page.locator('[data-qa="continue-button"]').click();
 
     // Return user credentials
@@ -70,15 +74,17 @@ async function registerUser(page) {
 }
 
 async function deleteUser(page) {
-    // 1. Delete account
+    // Delete account
     await page.locator('a[href="/delete_account"]').click();
 
-    // 2. Verify account deletion
+    // Verify account deletion
     await expect(
         page.getByText('Account Deleted!', { exact: true })
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
-    // 3. Continue
+    // Continue
     await page.locator('[data-qa="continue-button"]').click();
 }
 

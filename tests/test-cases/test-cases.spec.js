@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../helpers/fixtures';
 
 test('Verify Test Cases Page', async ({ page }) => {
 
@@ -11,5 +11,7 @@ test('Verify Test Cases Page', async ({ page }) => {
     //Verify the Test Cases page
      await expect(
         page.getByRole('heading', { name: 'Test Cases', exact: true })
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 });

@@ -1,5 +1,5 @@
 
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../helpers/fixtures';
 const { registerUser, deleteUser } = require('../../helpers/user');
 
 test('Register a new user', async ({ page }) => {
@@ -10,8 +10,11 @@ test('Register a new user', async ({ page }) => {
     // Verify successful login
     await expect(
         page.getByText(`Logged in as ${user.name}`)
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
+    // Deleting user
     await deleteUser(page);
 });
 
@@ -23,42 +26,50 @@ test('Register a user with existing email', async ({ page }) => {
     // Verify successful login
     await expect(
         page.getByText(`Logged in as ${user.name}`)
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
-    // 2. Logout
+    // Logout
     await page.locator('a[href="/logout"]').click();
 
-    // 3. Navigate to Signup / Login
+    // Navigate to Signup / Login
     await page.locator('a[href="/login"]').click();
 
-    // 4. Enter the existing name and email
+    // Enter the existing name and email
     await page.locator('[data-qa="signup-name"]').fill(user.name);
     await page.locator('[data-qa="signup-email"]').fill(user.email);
 
-    // 4. Click Signup
+    // Click Signup
     await page.locator('[data-qa="signup-button"]').click();
 
     // Verify successful 
     await expect(
         page.getByText(`Email Address already exist!`)
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
-    // 3. Verify login page
+    // Verify login page
     await expect(
         page.getByText('Login to your account', { exact: true })
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
-    // 4. Enter registered email and password
+    // Enter registered email and password
     await page.locator('[data-qa="login-email"]').fill(user.email);
     await page.locator('[data-qa="login-password"]').fill(user.password);
 
-    // 5. Click Login
+    // Click Login
     await page.locator('[data-qa="login-button"]').click();
 
-    // 6. Verify successful login
+    // Verify successful login
     await expect(
         page.getByText(`Logged in as ${user.name}`)
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
     await deleteUser(page);
 

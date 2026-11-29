@@ -1,5 +1,5 @@
 
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '../../helpers/fixtures';
 const path = require('path');
 
 test('Contact Us form - successful submission', async ({ page }) => {
@@ -13,7 +13,9 @@ test('Contact Us form - successful submission', async ({ page }) => {
     // Verify page title
     await expect(
         page.getByRole('heading', { name: 'Get In Touch' })
-    ).toBeVisible();
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
     // Fill out the form
     await page.locator('[name="name"]').fill('QA Tester');
@@ -34,8 +36,10 @@ test('Contact Us form - successful submission', async ({ page }) => {
     // Verify successful submission
     await expect(
         page.locator('#contact-page')
-        .getByText('Success! Your details have been submitted successfully.')
-    ).toBeVisible();
+            .getByText('Success! Your details have been submitted successfully.')
+    ).toBeVisible({
+        timeout: 15000,
+    });
 
     // Return to home page
     await page.locator('.btn-success').click();
