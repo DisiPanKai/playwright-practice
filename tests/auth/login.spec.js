@@ -2,7 +2,7 @@
 import { test, expect } from '../../helpers/fixtures';
 const { registerUser, deleteUser } = require('../../helpers/user');
 
-test('Login/logout with correct email and password', async ({ page }) => {
+test('Test Case 2 and 4: Login/logout with correct email and password', async ({ page }) => {
 
     // Register a new user
     const user = await registerUser(page);
@@ -35,7 +35,7 @@ test('Login/logout with correct email and password', async ({ page }) => {
 
 });
 
-test('Login with incorrect email and password', async ({ page }) => {
+test('Test Case 3: Login with incorrect email and password', async ({ page }) => {
 
     // Test data
     const email = 'wrong_email_123@example.com';

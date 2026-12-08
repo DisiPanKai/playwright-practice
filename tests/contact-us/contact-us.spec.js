@@ -2,7 +2,7 @@
 import { test, expect } from '../../helpers/fixtures';
 const path = require('path');
 
-test('Contact Us form - successful submission', async ({ page }) => {
+test('Test Case 6: Contact Us form - successful submission', async ({ page }) => {
 
     // Open website
     await page.goto('https://www.automationexercise.com/');

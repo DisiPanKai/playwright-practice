@@ -1,5 +1,4 @@
-
-const { test: base, expect } = require('@playwright/test');
+import { test as base, expect } from '@playwright/test';
 
 const test = base.extend({
   page: async ({ page }, use) => {
@@ -19,4 +18,4 @@ const test = base.extend({
   },
 });
 
-module.exports = { test, expect };
+export default { test, expect };

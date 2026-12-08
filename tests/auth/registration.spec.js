@@ -2,7 +2,7 @@
 import { test, expect } from '../../helpers/fixtures';
 const { registerUser, deleteUser } = require('../../helpers/user');
 
-test('Register a new user', async ({ page }) => {
+test('Test Case 1: Register a new user', async ({ page }) => {
 
     // Register new user
     const user = await registerUser(page);
@@ -18,7 +18,7 @@ test('Register a new user', async ({ page }) => {
     await deleteUser(page);
 });
 
-test('Register a user with existing email', async ({ page }) => {
+test('Test Case 5: Register a user with existing email', async ({ page }) => {
 
     // Register new user
     const user = await registerUser(page);

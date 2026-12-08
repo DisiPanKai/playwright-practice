@@ -1,6 +1,6 @@
 import { test, expect } from '../../helpers/fixtures';
 
-test('Verify Test Cases Page', async ({ page }) => {
+test('Test Case 7: Verify Test Cases Page', async ({ page }) => {
 
     // Open website
     await page.goto('https://www.automationexercise.com/');
