@@ -18,4 +18,4 @@ const test = base.extend({
   },
 });
 
-export default { test, expect };
+export { test, expect };
